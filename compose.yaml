@@ -38,6 +38,101 @@ x-airflow: &airflow
   restart: unless-stopped
 
 services:
+  research-agent:
+    profiles: ["agents"]
+    build:
+      context: .
+      dockerfile: services/research-agent/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      A2A_TOKEN: ${A2A_TOKEN}
+      RESEARCH_LLM_KEY: ${RESEARCH_LLM_KEY}
+      LITELLM_URL: http://litellm:4000
+    networks: [agents-net]
+    ports:
+      - "127.0.0.1:28111:8000"
+    mem_limit: 384m
+    depends_on:
+      mcp-knowledge:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mcp-actions:
+    profiles: ["agents"]
+    build:
+      context: .
+      dockerfile: services/mcp-actions/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    networks: [core-net, agents-net]
+    ports:
+      - "127.0.0.1:28114:8000"
+    mem_limit: 384m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mcp-knowledge:
+    profiles: ["agents"]
+    build:
+      context: .
+      dockerfile: services/mcp-knowledge/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      KNOWLEDGE_LLM_KEY: ${KNOWLEDGE_LLM_KEY}
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      LITELLM_URL: http://litellm:4000
+      QDRANT_URL: http://qdrant:6333
+    networks: [agents-net]
+    ports:
+      - "127.0.0.1:28113:8000"
+    mem_limit: 384m
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      litellm-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mcp-data:
+    profiles: ["agents"]
+    build:
+      context: .
+      dockerfile: services/mcp-data/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      PIPELINE_TOKEN: ${PIPELINE_TOKEN}
+      PIPELINE_URL: http://pipeline:8080
+    networks: [core-net, agents-net]
+    ports:
+      - "127.0.0.1:28112:8000"
+    mem_limit: 384m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pipeline:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   postgres:
     image: pgvector/pgvector:pg16
     profiles: ["core"]
