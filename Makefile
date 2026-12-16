@@ -2,6 +2,7 @@ SHELL := /bin/bash
 PROFILES ?= core,data,agents,observability
 export COMPOSE_PROFILES := $(PROFILES)
 COMPOSE := docker compose
+TEST_PATH ?= $(if $(filter 1,$(RUN_INTEGRATION)),tests/test_acceptance.py,tests)
 
 .PHONY: help init-env models build up stop status logs verify verify-cp1 verify-cp2 verify-cp3 test clean
 
@@ -45,8 +46,8 @@ verify-cp3:
 	@bash scripts/verify-cp3.sh
 
 test:
-	@test -f tests/run_acceptance.py || { echo "Bộ chấp nhận chưa có (CP7)"; exit 1; }
-	python3 tests/run_acceptance.py
+	@test -f tests/test_acceptance.py || { echo "Thiếu tests/test_acceptance.py"; exit 1; }
+	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest $(TEST_PATH) -q --tb=line
 
 clean:
 	@read -p "Xóa toàn bộ container và volume của vin-day28? [y/N] " a; [[ "$$a" == "y" ]] && $(COMPOSE) down -v --remove-orphans || echo "bỏ qua"

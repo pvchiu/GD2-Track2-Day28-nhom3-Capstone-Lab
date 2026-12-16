@@ -1,0 +1,55 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+rule_files:
+  - /etc/prometheus/slo.yaml
+
+scrape_configs:
+  # Target names follow docs/API-SPEC.md and docs/SERVICES.md.
+  # Người 1 sẽ gắn các service này vào Docker Compose.
+  - job_name: agent-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: [agent-api:8000]
+
+  - job_name: litellm
+    metrics_path: /metrics/
+    static_configs:
+      - targets: [litellm:4000]
+
+  - job_name: mcp
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - mcp-data:8000
+          - mcp-knowledge:8000
+          - mcp-actions:8000
+
+  - job_name: pipeline
+    metrics_path: /metrics
+    static_configs:
+      - targets: [pipeline:8080]
+
+  - job_name: research-agent
+    metrics_path: /metrics
+    static_configs:
+      - targets: [research-agent:8000]
+
+  - job_name: sandbox-runner
+    metrics_path: /metrics
+    static_configs:
+      - targets: [sandbox-runner:8000]
+
+  - job_name: qdrant
+    metrics_path: /metrics
+    http_headers:
+      api-key:
+        files: [/run/secrets/qdrant_scrape_api_key]
+    static_configs:
+      - targets: [qdrant:6333]
+
+  - job_name: prometheus
+    metrics_path: /metrics
+    static_configs:
+      - targets: [prometheus:9090]

@@ -1,0 +1,29 @@
+CP7 - Final integration evidence
+Date/time: 2026-12-16
+Machine/OS: Windows 11 + WSL2 Linux
+Docker RAM/CPU: WSL báo 7,6 GiB RAM và 2,0 GiB swap. CPU cấp cho Docker chưa đo.
+
+Commands:
+- make models: chưa có log chạy riêng từ checkout sạch.
+- make up: đã chạy các dịch vụ và demo trên workspace hiện tại. Chưa có lần xác nhận từ checkout sạch với cấu hình cuối.
+- make verify: có log kiểm tra riêng CP1 (14/14), CP2 (10/10), CP3 (14/14). Xem cp1-core.txt, cp2-cdc.txt và cp3-lakehouse.txt.
+- Lượt 1 (15:00:15 UTC): 10 passed, 71.33 s. cp7-make-test-20261216-150015-run-1.txt
+- Lượt 2 (15:01:29 UTC): 10 passed, 55.80 s. cp7-make-test-20261216-150015-run-2.txt
+- Lượt 3 (15:02:28 UTC): 10 passed, 60.94 s. cp7-make-test-20261216-150015-run-3.txt
+- Cả ba lượt dùng RUN_INTEGRATION=1. Langfuse web/worker và ClickHouse tạm dừng để giảm tải WSL.
+- pytest CP4/CP5 trên Python 3.11: 60 passed và 9 passed.
+- pytest tests -q: 69 passed, 10 skipped. Các ca tích hợp chưa bật trong lượt này.
+
+Acceptance results:
+- Bộ acceptance hiện tại: 10/10 ở cả ba lượt, gồm ca kiểm tra checkpoint và tiếp tục hội thoại sau khi restart agent-api.
+- Luồng live đã kiểm tra: CRM, Gold + lineage, từ chối quyền viewer, sandbox và A2A.
+
+Security:
+- Secret scan: scan-secrets.ps1 trả No potential secrets found sau khi xóa log lỗi cũ chứa JWT.
+- Public repository checked: đã xác nhận origin trỏ tới repo GitHub nhóm. Chưa xác nhận bản nộp truy cập được khi đăng xuất.
+- Logs checked: đã kiểm tra ba log acceptance chính thức bằng scanner; log lỗi cũ đã được xóa khỏi workspace.
+
+Git contribution check:
+- Member 1 (Trần Đức Duy · tran85122-afk): CP1–CP3, hạ tầng nền, CDC và lakehouse (commit 2b598ff).
+- Member 2 (Võ Thị Kim Ý · KimY22-it): CP4–CP5, gateway/MCP/A2A và Agent (commits bb9380f..e368b29).
+- Member 3 (Phạm Văn Chiêu · pvchiu): CP6 observability, Grafana/Prometheus/Langfuse setup, CP7 integration and final verification.

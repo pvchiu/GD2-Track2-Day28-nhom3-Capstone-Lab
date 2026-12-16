@@ -1,0 +1,25 @@
+rule_files:
+  - slo.yaml
+
+evaluation_interval: 10s
+
+tests:
+  - interval: 1m
+    input_series:
+      # Heartbeat đứng yên ở t=0 đến phút 21, rồi cập nhật tại phút 22.
+      - series: 'day28_pipeline_bronze_heartbeat_seconds{job="pipeline"}'
+        values: '0+0x21 1320'
+    alert_rule_test:
+      - eval_time: 19m
+        alertname: PipelineStalled
+        exp_alerts: []
+      - eval_time: 21m
+        alertname: PipelineStalled
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Pipeline Bronze heartbeat has stalled"
+      - eval_time: 22m
+        alertname: PipelineStalled
+        exp_alerts: []

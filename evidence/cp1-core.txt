@@ -1,4 +1,4 @@
-# cp1-core.txt — 2026-12-15T09:46:41Z — host Linux 6.6.87.2-microsoft-standard-WSL2 — git f76d319
+# cp1-core.txt — 2026-12-15T15:45:18Z — host Linux 6.18.58.1-microsoft-standard-WSL2 — git 0850daf
 
 ## Postgres
 /var/run/postgresql:5432 - accepting connections
@@ -30,13 +30,13 @@ litellm|f
 day28_publication|crm.accounts, erp.orders, erp.credit_requests
 
 ## Object storage (S3, service minio = SeaweedFS)
- Container vin-day28-minio-init-run-03914fa2d7bc Creating 
- Container vin-day28-minio-init-run-03914fa2d7bc Created 
+ Container vin-day28-minio-init-run-7117f87a4f0c Creating 
+ Container vin-day28-minio-init-run-7117f87a4f0c Created 
 bucket lake: đã có
 bucket artifacts: đã có
 bucket langfuse: đã có
- Container vin-day28-minio-init-run-1c8b73e5a47d Creating 
- Container vin-day28-minio-init-run-1c8b73e5a47d Created 
+ Container vin-day28-minio-init-run-da532235610a Creating 
+ Container vin-day28-minio-init-run-da532235610a Created 
 [PASS] 3 bucket lake/artifacts/langfuse
 
 ## Qdrant
@@ -51,17 +51,17 @@ có api-key -> HTTP 200
 key sai -> HTTP 401
 [PASS] key sai -> 401
 ["llm","embed"]
-{"model":null,"answer":null,"usage":null,"error":{"message":"litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/64bcfd0fc761d8cd2a6aa5957d019b2ea0eabdac9db97acde4f61178f4547432 $0.00 of $0.00 used; does not reset. Limit: Per-API key limit.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_limit\",\"remedy_hint\":\"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/64bcfd0fc761d8cd2a6aa5957d019b2ea0eabdac9db97acde4f61178f4547432, or use a key without a limit.\",\"scope\":\"key_limit\",\"limit_usd\":0,\"spend_usd\":0,\"resets_at\":null,\"manage_url\":\"https://openrouter.ai/workspaces/default/keys/64bcfd0fc761d8cd2a6aa5957d019b2ea0eabdac9db97acde4f61178f4547432\"}}}\n\nLiteLLM: model group 'llm' failed with the error above. No fallback was attempted.","type":"permission_error","param":null,"code":"403"}}
-[FAIL] chat qua alias llm trả lời được
+{"model":"llm","answer":"Thủ đô của Việt Nam là Hà Nội.","usage":{"completion_tokens":10,"prompt_tokens":24,"total_tokens":34,"completion_tokens_details":{"accepted_prediction_tokens":0,"audio_tokens":0,"reasoning_tokens":0,"rejected_prediction_tokens":0},"prompt_tokens_details":{"audio_tokens":0,"cached_tokens":0}},"error":null}
+[PASS] chat qua alias llm trả lời được
 embed -> số chiều: [
   384,
   384
 ], usage: {"completion_tokens":0,"prompt_tokens":19,"total_tokens":19,"completion_tokens_details":null,"prompt_tokens_details":null}
 [PASS] embedding đúng 384 chiều
 chờ LiteLLM ghi spend theo lô (~20s)...
-{"alias":"agent-api","models":["llm","embed"],"max_budget":1.0,"spend":0.0}
-{"alias":"pipeline","models":["embed"],"max_budget":0.1,"spend":0.0}
-[{"model":"openai/embed","model_group":"embed","spend":0.0,"total_tokens":529,"startTime":"2026-12-15T09:37:31.725000Z"},{"model":"openai/embed","model_group":"embed","spend":0.0,"total_tokens":816,"startTime":"2026-12-15T09:37:30.913000Z"},{"model":"openai/embed","model_group":"embed","spend":0.0,"total_tokens":1116,"startTime":"2026-12-15T09:37:28.529000Z"}]
+{"alias":"agent-api","models":["llm","embed"],"max_budget":1,"spend":9.6e-06}
+{"alias":"pipeline","models":["embed"],"max_budget":0.1,"spend":0}
+[{"model":"openai/embed","model_group":"embed","spend":0,"total_tokens":529,"startTime":"2026-12-15T15:31:51.337000Z"},{"model":"openai/embed","model_group":"embed","spend":0,"total_tokens":816,"startTime":"2026-12-15T15:31:50.930000Z"},{"model":"openai/embed","model_group":"embed","spend":0,"total_tokens":1116,"startTime":"2026-12-15T15:31:50.030000Z"}]
 [PASS] spend log ghi nhận lời gọi embed
 
 ## LiteLLM /metrics/
@@ -71,16 +71,16 @@ litellm_accounting_oldest_pending_seconds 0.0
 litellm_accounting_batch_seconds_bucket{le="0.005"} 0.0
 litellm_accounting_batch_seconds_bucket{le="0.01"} 0.0
 litellm_accounting_batch_seconds_bucket{le="0.025"} 4.0
-litellm_accounting_batch_seconds_bucket{le="0.05"} 7.0
-litellm_accounting_batch_seconds_bucket{le="0.075"} 8.0
-litellm_accounting_batch_seconds_bucket{le="0.1"} 8.0
-litellm_accounting_batch_seconds_bucket{le="0.25"} 8.0
-litellm_accounting_batch_seconds_bucket{le="0.5"} 8.0
-litellm_accounting_batch_seconds_bucket{le="0.75"} 8.0
+litellm_accounting_batch_seconds_bucket{le="0.05"} 6.0
+litellm_accounting_batch_seconds_bucket{le="0.075"} 6.0
+litellm_accounting_batch_seconds_bucket{le="0.1"} 6.0
+litellm_accounting_batch_seconds_bucket{le="0.25"} 6.0
+litellm_accounting_batch_seconds_bucket{le="0.5"} 6.0
+litellm_accounting_batch_seconds_bucket{le="0.75"} 6.0
 [PASS] /metrics/ có chuỗi litellm_*
 
 ## Embedding service (TEI) không publish cổng, chỉ ở mạng nội bộ models
 embedding running healthy ports=[]
 internal=true
 
-Kết quả: 13 PASS, 1 FAIL
+Kết quả: 14 PASS, 0 FAIL

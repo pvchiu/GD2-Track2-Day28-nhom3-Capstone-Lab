@@ -10,5 +10,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .venv/
+.venv-cp45/
 .DS_Store
 models/

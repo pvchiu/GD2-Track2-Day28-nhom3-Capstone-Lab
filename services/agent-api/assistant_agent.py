@@ -71,7 +71,7 @@ async def answer_read(app, settings, token, role, messages, traceparent):
 
     model = ChatOpenAI(model="llm", base_url=settings.litellm_url.rstrip("/") + "/v1",
                        api_key=settings.agent_llm_key.get_secret_value(), temperature=0,
-                       max_tokens=2048, timeout=75, max_retries=1,
+                       timeout=75, max_retries=1,
                        default_headers={"traceparent": traceparent})
     if role in TOOL_ROLES["run_python"] and re.search(
             r"\bpython\b|tính tổng|đếm số nguyên tố|chạy mã|sandbox|kết nối mạng", current, re.I):

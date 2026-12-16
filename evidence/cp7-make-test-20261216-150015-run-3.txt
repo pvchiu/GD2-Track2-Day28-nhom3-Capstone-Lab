@@ -1,0 +1,11 @@
+CP7 acceptance run 3/3
+2026-12-16T15:02:28+00:00
+Git base: 0850daf
+Langfuse web/worker and ClickHouse temporarily stopped to reduce WSL memory usage.
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tests/test_acceptance.py -q --tb=line
+..........                                                               [100%]
+10 passed in 60.94s (0:01:00)
+
+real	1m3.266s
+user	0m0.413s
+sys	0m0.165s
