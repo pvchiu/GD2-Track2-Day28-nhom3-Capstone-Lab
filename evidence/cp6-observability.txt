@@ -1,0 +1,24 @@
+CP6 - Observability evidence
+Date/time: 2026-12-15/16 (WSL2, Asia/Saigon)
+Machine/OS: Windows 11 + WSL2 Linux; Docker Compose
+
+Prometheus:
+- Targets up/total: 10/10. Qdrant /metrics UP sau khi dùng Compose secret cho header xác thực.
+- Screenshot: submission/prometheus-targets.png
+
+Grafana:
+- Dashboard URL: http://127.0.0.1:28105/d/day28-overview/day28-internal-data-assistant
+- Panels with data: 12/12. Screenshot: submission/grafana-dashboard.png
+
+Langfuse:
+- Trace ID: 07b043cf24195f38b14b0502cab327ba
+- Screenshot: submission/langfuse-trace.png
+- CHAT span: có.
+- Tool spans: TOOL query_gold, TOOL get_lineage.
+- Secret scan: No potential secrets found sau khi xóa log lỗi cũ chứa JWT.
+
+Alerts:
+- PipelineStalled: promtool SUCCESS lúc 2026-12-16 15:32:10 UTC. Kiểm thử heartbeat mô phỏng xác nhận rule chưa firing ở phút 19, firing ở phút 21 và hết cảnh báo khi heartbeat cập nhật ở phút 22. Xem evidence/cp6-pipelinestalled-promtool.txt.
+- ScrapeDown: đã thử trực tiếp. Dừng research-agent làm cảnh báo Firing với job=research-agent. Sau khi bật lại, target trở về 1/1 UP và API không còn cảnh báo hoạt động cho job này. Xem evidence/cp6-scrapedown-recovered.json.
+
+Notes: Langfuse became healthy after setting `CLICKHOUSE_CLUSTER_ENABLED=false`, a 64-character hex encryption key, S3 event-upload settings, `NEXTAUTH_SECRET`, and `HOSTNAME=0.0.0.0`. This is correct for the single-node ClickHouse deployment.

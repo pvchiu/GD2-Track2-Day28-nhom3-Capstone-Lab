@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-gen_hex() { python3 -c 'import secrets;print(secrets.token_hex(16))'; }
+gen_hex() { python3 -c 'import secrets;print(secrets.token_hex(32))'; }
 gen_fernet() { python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())'; }
 
 touch .env

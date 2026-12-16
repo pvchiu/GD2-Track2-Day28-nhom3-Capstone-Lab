@@ -74,7 +74,7 @@ def create_app():
 
     @app.middleware("http")
     async def authenticate(request: Request, call_next):
-        if request.url.path != "/health":
+        if request.url.path not in {"/health", "/metrics"}:
             scheme, _, token = request.headers.get("authorization", "").partition(" ")
             if scheme.lower() != "bearer" or not token:
                 return JSONResponse({"detail": "Missing token"}, status_code=401)
